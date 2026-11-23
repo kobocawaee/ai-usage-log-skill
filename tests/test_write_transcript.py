@@ -33,6 +33,19 @@ def test_sections_and_basic_info():
     assert "2026-10-30 19:45 ～ 20:20" in md
 
 
+def test_transcript_in_subfolder_links_images_with_parent_path(tmp_path):
+    # 文字紀錄放在 <output_dir>/transcripts/ 時，cards.json 的 image_dir 用 ../images
+    conv = ps.parse_session(ROOT / "tests" / "fixtures" / "sample.jsonl")
+    meta = {**META, "image_dir": "../images"}
+    md = wt.build_transcript(conv, meta)[0]
+    assert "| ../images/1030_範例_王小明_01.png |" in md
+    cj, kj = tmp_path / "c.json", tmp_path / "k.json"
+    cj.write_text(json.dumps(conv, ensure_ascii=False), encoding="utf-8")
+    kj.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    out = tmp_path / "ai-log" / "transcripts" / "1030_範例_王小明_對話紀錄.md"
+    assert wt.main([str(cj), str(kj), str(out)]) == 0 and out.exists()  # 資料夾不存在也會自動建立
+
+
 def test_key_nodes_table_links_images():
     _, md = build()
     assert "| 2026-10-30 19:45 | 01 下達指令 | 人的輸入 | 1030_範例_王小明_01.png |" in md

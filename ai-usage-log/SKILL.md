@@ -156,7 +156,7 @@ python "<skill>/scripts/setup_env.py"
   "member_name": "王小明",
   "file_prefix": "1030_PRD_王小明",
   "tool_label": "Claude Code",
-  "image_dir": "images",
+  "image_dir": "../images",
   "cards": [
     {"no": "01", "title": "下達指令", "kind": "人的輸入", "messages": [0]},
     {"no": "02", "title": "回答 9 題，並要求新規則從 R10 編號", "kind": "人工決策", "messages": [2]},
@@ -175,7 +175,7 @@ python "<skill>/scripts/setup_env.py"
 ```json
 {
   "session_id": "<完整 session-id>",
-  "outputs": ["ai-log/images/1030_PRD_王小明_01.png", "ai-log/1030_PRD_王小明_對話紀錄.md"],
+  "outputs": ["ai-log/images/1030_PRD_王小明_01.png", "ai-log/transcripts/1030_PRD_王小明_對話紀錄.md"],
   "rows": [{
     "date": "2026-10-30", "activity": "需求", "task": "…", "tool": "Claude Code＋bmad-prd",
     "prompt": "…「原文」…", "output": "…", "judgment": "…", "adoption": "小幅修改",
@@ -199,11 +199,13 @@ python "<skill>/scripts/setup_env.py"
 
 ```
 "<py>" "<skill>/scripts/render_cards.py" "<work>/conversation.json" "<work>/cards.json" "<proj>/<image_dir>" --theme <card_theme>
-"<py>" "<skill>/scripts/write_transcript.py" "<work>/conversation.json" "<work>/cards.json" "<proj>/<output_dir>/<file_prefix>_對話紀錄.md"
+"<py>" "<skill>/scripts/write_transcript.py" "<work>/conversation.json" "<work>/cards.json" "<proj>/<output_dir>/transcripts/<file_prefix>_對話紀錄.md"
 "<py>" "<skill>/scripts/write_workbook.py" "<work>/draft.json" --config "<proj>/ai-usage-log.config.json"
 ```
 
-- 圖片統一放在 `<proj>/<image_dir>`（預設 `ai-log/images/`）；文字紀錄與 xlsx 放在 `<output_dir>`。cards.json 的 `image_dir` 是「相對於文字紀錄」的圖片資料夾名稱。
+- 圖片統一放在 `<proj>/<image_dir>`（預設 `ai-log/images/`）；文字紀錄統一放在 `<proj>/<output_dir>/transcripts/`（資料夾不存在會自動建立），xlsx 放在 `<output_dir>`。
+  cards.json 的 `image_dir` 是「相對於文字紀錄」的圖片資料夾路徑，文字紀錄在 `transcripts/` 時請寫 `../images`
+  （圖片資料夾不是預設位置時，依實際相對位置調整）。
 - 圖片與文字紀錄會自動遮罩敏感資訊（金鑰、email、家目錄、密碼）。
 - `<card_theme>` 取自設定檔的 `card_theme`（`dark` 或 `light`，沒寫就用 `dark`）。
 - `render_cards.py` 回傳 3 表示目標資料夾已有同名圖片，**程式不會覆蓋**。把清單告訴使用者，問他要換 `file_prefix` 還是取代；
